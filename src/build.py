@@ -198,6 +198,13 @@ def x_embed(line: str) -> str:
     return f'<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="{attr(url)}">{html.escape(label or url)}</a></blockquote>'
 
 
+def link_card(line: str) -> str:
+    """「card: URL | 画像のURL | 題名 | サイト名など」の行を、画像つきのリンクにする"""
+    url, image, title, site = (x.strip() for x in line.removeprefix("card: ").split(" | "))
+    return (f'<div class="card"><a href="{attr(url)}"><img src="{attr(image)}" alt="" width="1200" height="630">'
+            f'<span class="card-t"><b>{phrase(title)}</b><span>{html.escape(site)}</span></span></a></div>')
+
+
 def build_note(path: Path) -> tuple[str, str]:
     src = path.read_text(encoding="utf-8").splitlines()
     date = ""
@@ -218,6 +225,8 @@ def build_note(path: Path) -> tuple[str, str]:
             body.append(line)
         elif line.startswith("x: "):
             body.append(x_embed(line))
+        elif line.startswith("card: "):
+            body.append(link_card(line))
         else:
             body.extend(md_line(s, keep_period=True) for s in split_sentences(line))
     content = markdown.markdown("\n".join(body), extensions=["fenced_code", "nl2br", "tables"])

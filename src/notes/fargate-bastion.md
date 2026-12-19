@@ -6,6 +6,8 @@ date: 2026-12-20
 
 先日、Zenn に投稿された「[ECS Fargate の踏み台に移行した話](https://zenn.dev/levtech/articles/99358abbdbb87f)」という記事が、X で話題になっていました。レバテック開発部のアドベントカレンダーの記事で、SRE チームに業務委託で参加している方が書いたものです。
 
+card: https://zenn.dev/levtech/articles/99358abbdbb87f | https://res.cloudinary.com/zenn/image/upload/s--CUg6DlpN--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:ECS%2520Fargate%2520%25E3%2581%25AE%25E8%25B8%258F%25E3%2581%25BF%25E5%258F%25B0%25E3%2581%25AB%25E7%25A7%25BB%25E8%25A1%258C%25E3%2581%2597%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Gardener%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzY1YzcxZDY5NDkuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2583%25AC%25E3%2583%2590%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%25E9%2596%258B%25E7%2599%25BA%25E9%2583%25A8%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjd2b0tYWU01YU1tN1o5REZKZGg0MTNWV3ZQNXpOTnVCaVB5UHBPeDZMaTFJc1NMcz1zOTYtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE | ECS Fargate の踏み台に移行した話 | zenn.dev
+
 話題になったのは、記事そのものより、それに付いた引用ポストのほうでした。エンジニア系 YouTuber の勝又健太さんが「[率直に申し上げて随分とリスクの高い方式を採用されているなという印象](https://x.com/poly_soft/status/2134180803752120642)」とコメントし、さらにそれを引用して「[脆弱な構成](https://x.com/isao_e_dev/status/2134281017829872026)」と書く人も出てきました。
 
 x: https://x.com/poly_soft/status/2134180803752120642 勝又健太さんのポスト（X）
