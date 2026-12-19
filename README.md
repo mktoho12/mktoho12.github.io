@@ -23,10 +23,16 @@ GitHub Pages で公開している
 2. リポジトリの一番上で次を実行する
 
    ```sh
-   uv run --with budoux --with markdown python src/build.py
+   uv run --with budoux==0.10.5 --with markdown python src/build.py
    ```
 
+   BudouX は版が変わると、既存ページの折り返し位置まで変わるので、版を固定している
+
 3. できた HTML も一緒に commit して push する
+
+記事の1行目に `date: 2026-12-20` のように書くと、見出しの下に日付が出る（省略できる）。その次の見出し（`# `）が題名になる
+
+記事に `x: ポストのURL 説明` の行を書くと、X のポストの埋め込みになる。`card: URL | 画像のURL | 題名 | サイト名` は、画像つきのリンクになる
 
 「最近のこと」は `site.toml` の `[[recent]]` を先頭に足す。上から8件を表示し、それより前はたたむ
 
