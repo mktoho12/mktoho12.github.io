@@ -1,7 +1,7 @@
 """mktoho.dev を組み立てる
 
 使い方（リポジトリの一番上で）:
-    uv run --with budoux --with markdown python src/build.py
+    uv run --with budoux==0.10.5 --with markdown python src/build.py
 
 - src/site.toml からトップページ index.html を作る
 - src/notes/*.md から notes/<名前>/index.html を作る
@@ -150,26 +150,65 @@ def build_index(site: dict) -> str:
     return "\n".join(o)
 
 
+def split_sentences(line: str) -> list[str]:
+    """句点で文に分け、句点を消す。かっこの中の句点は、引用や補足の一部なのでそのまま残す"""
+    out, cur, depth = [], "", 0
+    for c in line:
+        if c in "「『（":
+            depth += 1
+        elif c in "」』）":
+            depth = max(0, depth - 1)
+        if c == "。" and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += c
+    return [x for x in [*out, cur] if x.strip()]
+
+
 def md_line(line: str, keep_period: bool = False) -> str:
     """Markdown の1行に、コード以外の部分だけ <wbr> を入れる（keep_period=False なら句点を消す）"""
-    parts = re.split(r"(`[^`]*`)", line)
+    if re.fullmatch(r"[-| :]+", line):  # 区切り線と、表の罫線の行
+        return line
+    # コード、リンクの記号と URL、太字の記号には手を入れない
+    parts = re.split(r"(`[^`]*`|\[(?=[^\]]*\]\()|\]\([^)]*\)|\*\*)", line)
     out = []
     for p in parts:
-        if p.startswith("`"):
+        if p.startswith(("`", "](")) or p in ("[", "**"):
             out.append(p)
             continue
         m = re.match(r"^(\s*(?:#{1,6} |[-*] |\d+\. )?)(.*)$", p) if not out else None
         prefix, body = (m.group(1), m.group(2)) if m else ("", p)
-        # Markdown の記号（* _ [ ] など）はほぼ使わないので、そのまま BudouX に通す
         body = body if keep_period else body.replace("。", "")
         out.append(prefix + "<wbr>".join(PARSER.parse(body)) if body else prefix)
     return "".join(out)
 
 
+# X のポストの埋め込み。読み込めないときは、ポストへのリンクが残る
+X_SCRIPT = """<script>
+(function(){var r=document.documentElement.dataset.theme,d=r?r==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+if(d)document.querySelectorAll(".twitter-tweet").forEach(function(e){e.dataset.theme="dark"})})();
+</script>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>"""
+
+
+def x_embed(line: str) -> str:
+    """「x: URL 説明」の行を埋め込みにする"""
+    url, _, label = line.removeprefix("x: ").partition(" ")
+    return f'<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="{attr(url)}">{html.escape(label or url)}</a></blockquote>'
+
+
 def build_note(path: Path) -> tuple[str, str]:
     src = path.read_text(encoding="utf-8").splitlines()
+    date = ""
+    if src[0].startswith("date: "):  # 1行目に日付があれば、見出しの下に出す（省略できる）
+        date = src[0].removeprefix("date: ").strip()
+        src = src[1:]
+        while not src[0].strip():
+            src = src[1:]
     title = src[0].removeprefix("# ").strip()
-    lead = next((l for l in src[1:] if l.strip()), "")
+    lead = next((l for l in src[1:] if l.strip() and not l.startswith("#")), "")
+    lead = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", lead)
     body, in_code = [], False
     for line in src[1:]:
         if line.startswith("```"):
@@ -177,14 +216,23 @@ def build_note(path: Path) -> tuple[str, str]:
             body.append(line)
         elif in_code or not line.strip():
             body.append(line)
+        elif line.startswith("x: "):
+            body.append(x_embed(line))
         else:
-            body.append(md_line(line))
-    content = markdown.markdown("\n".join(body), extensions=["fenced_code", "nl2br"])
+            body.extend(md_line(s, keep_period=True) for s in split_sentences(line))
+    content = markdown.markdown("\n".join(body), extensions=["fenced_code", "nl2br", "tables"])
+    content = content.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    if 'class="twitter-tweet"' in content:
+        content += "\n" + X_SCRIPT
     slug = path.stem
     o = [head(f"{title} | mktoho", lead, f"https://mktoho.dev/notes/{slug}/", "../../", og_type="article")]
+    if date:
+        o[0] = o[0].replace('<meta name="twitter:card"', f'<meta property="article:published_time" content="{attr(date)}">\n<meta name="twitter:card"', 1)
     o.append('<header class="hd hd-note"><div class="wrap hd-in">')
     o.append('<p class="nm"><a href="/"><img src="/assets/icon.png" alt="" width="40" height="40">mktoho</a></p>')
     o.append(f'<h1 class="lede">{"<wbr>".join(html.escape(c) for c in PARSER.parse(title))}</h1>')
+    if date:
+        o.append(f'<p class="meta"><time datetime="{attr(date)}">{html.escape(date)}</time></p>')
     o.append('</div></header><main class="wrap prose">')
     o.append(content)
     o.append('<p class="back"><a href="/">トップに戻る</a></p></main>')

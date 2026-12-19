@@ -89,6 +89,7 @@ time{color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:.9rem;white-
 .prose ol{padding-left:1.6em}
 .prose ul{list-style:disc;padding-left:1.4em}
 .prose li{margin-block:2px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .prose code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:1px 5px;border-radius:3px;word-break:break-all}
 .prose pre{background:var(--code);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;line-height:1.6;margin:0 0 16px}
 .prose pre code{background:none;padding:0;word-break:normal;white-space:pre}
@@ -124,7 +125,7 @@ time{color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:.9rem;white-
 .colophon section{padding-block:24px 0}
 .colophon h2{font-size:1.1rem}
 .table-scroll{overflow-x:auto;margin:0 0 16px}
-.colophon table{border-collapse:collapse;font-size:.9rem;min-width:28em}
-.colophon th,.colophon td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.colophon th{background:var(--code)}
+.colophon table,.prose table{border-collapse:collapse;font-size:.9rem;min-width:28em}
+.colophon th,.colophon td,.prose th,.prose td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.colophon th,.prose th{background:var(--code)}
 .sources{padding-left:1.6em;display:grid;gap:4px;font-size:.92rem}
