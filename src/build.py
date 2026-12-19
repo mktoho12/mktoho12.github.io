@@ -227,6 +227,9 @@ def build_note(path: Path) -> tuple[str, str]:
             body.append(x_embed(line))
         elif line.startswith("card: "):
             body.append(link_card(line))
+        elif line.startswith(">"):  # 引用は原文のまま見せる（句点を残し、一文ごとの改行もしない）
+            quoted = line[1:].strip()
+            body.append("> " + md_line(quoted, keep_period=True) if quoted else ">")
         else:
             body.extend(md_line(s, keep_period=True) for s in split_sentences(line))
     content = markdown.markdown("\n".join(body), extensions=["fenced_code", "nl2br", "tables"])
