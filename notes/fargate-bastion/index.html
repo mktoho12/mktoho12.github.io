@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本当に必要な指摘は、目立たないところにあった ― Fargate踏み台の記事と、引用ポストと、コメント欄 | mktoho</title>
+<meta name="description" content="先日、Zennに投稿された「ECS Fargateの踏み台に移行した話」という記事が、Xで話題になっていました。レバテック開発部のアドベントカレンダーの記事で、SREチームに業務委託で参加している方が書いたものです。">
+<meta property="og:title" content="本当に必要な指摘は、目立たないところにあった ― Fargate踏み台の記事と、引用ポストと、コメント欄 | mktoho">
+<meta property="og:site_name" content="mktoho">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:description" content="先日、Zennに投稿された「ECS Fargateの踏み台に移行した話」という記事が、Xで話題になっていました。レバテック開発部のアドベントカレンダーの記事で、SREチームに業務委託で参加している方が書いたものです。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mktoho.dev/notes/fargate-bastion/">
+<meta property="og:image" content="https://mktoho.dev/og.png">
+<meta property="article:published_time" content="2026-12-20">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mktoho12">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="hd hd-note"><div class="wrap hd-in">
+<p class="nm"><a href="/"><img src="/assets/icon.png" alt="" width="40" height="40">mktoho</a></p>
+<h1 class="lede">本当に<wbr>必要な<wbr>指摘は、<wbr>目立たない<wbr>ところに<wbr>あった<wbr> ― Fargate踏み台の<wbr>記事と、<wbr>引用ポストと、<wbr>コメント欄</h1>
+<p class="meta"><time datetime="2026-12-20">2026-12-20</time></p>
+</div></header><main class="wrap prose">
+<h2>はじめに</h2>
+<p>先日、<wbr>Zennに<wbr>投稿された<wbr>「<a href="https://zenn.dev/levtech/articles/99358abbdbb87f">ECS Fargateの<wbr>踏み台に<wbr>移行した<wbr>話</a>」と<wbr>いう<wbr>記事が、<wbr>Xで<wbr>話題に<wbr>なっていました<br />
+レバテック開発部の<wbr>アドベントカレンダーの<wbr>記事で、<wbr>SREチームに<wbr>業務委託で<wbr>参加している<wbr>方が<wbr>書いた<wbr>ものです</p>
+<div class="card"><a href="https://zenn.dev/levtech/articles/99358abbdbb87f"><img src="https://res.cloudinary.com/zenn/image/upload/s--CUg6DlpN--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:ECS%2520Fargate%2520%25E3%2581%25AE%25E8%25B8%258F%25E3%2581%25BF%25E5%258F%25B0%25E3%2581%25AB%25E7%25A7%25BB%25E8%25A1%258C%25E3%2581%2597%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Gardener%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzY1YzcxZDY5NDkuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2583%25AC%25E3%2583%2590%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%25E9%2596%258B%25E7%2599%25BA%25E9%2583%25A8%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjd2b0tYWU01YU1tN1o5REZKZGg0MTNWV3ZQNXpOTnVCaVB5UHBPeDZMaTFJc1NMcz1zOTYtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="" width="1200" height="630"><span class="card-t"><b>ECS Fargate の<wbr>踏み台に<wbr>移行した<wbr>話</b><span>zenn.dev</span></span></a></div>
+
+<p>話題に<wbr>なったのは、<wbr>記事<wbr>その<wbr>ものより、<wbr>それに<wbr>付いた<wbr>引用ポストの<wbr>ほうでした<br />
+エンジニア系YouTuberの<wbr>勝又健太さんが、<wbr>自分が<wbr>関わっている<wbr>別の<wbr>案件での<wbr>やり方を<wbr>引き合いに<wbr>出しながら、<wbr>「率直に<wbr>申し上げて<wbr>随分と<wbr>リスクの<wbr>高い<wbr>方式を<wbr>採用されているなと<wbr>いう<wbr>印象ですかねー😅」と<wbr>コメントしたのです<br />
+さらに<wbr>それを<wbr>引用して、<wbr>「脆弱な<wbr>構成」と<wbr>書く<wbr>人も<wbr>出てきました</p>
+<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="https://x.com/poly_soft/status/2134180803752120642">勝又健太さんのポスト（X）</a></blockquote>
+
+<p>私は<wbr>この<wbr>流れを<wbr>見て、<wbr>引っかかる<wbr>ものを<wbr>感じました<br />
+そこで、<wbr>元記事と<wbr>勝又さんの<wbr>指摘、<wbr>元記事の<wbr>コメント欄、<wbr>それに<wbr>AWSの<wbr>公式ドキュメントを<wbr>読み<wbr>比べてみました<br />
+先に<wbr>結論を<wbr>書いて<wbr>おきます</p>
+<ul>
+<li>勝又さんが<wbr>挙げた<wbr>ポートフォワードの<wbr>危険は<wbr>本物で、<wbr>勝又さんの<wbr>やり方は、<wbr>結果と<wbr>して<wbr>AWSの<wbr>推奨とも<wbr>一致していた</li>
+<li>ただ、<wbr>勝又さん<wbr>自身が<wbr>「どういった<wbr>事情で<wbr>許可しているのか<wbr>分かりません」と<wbr>書いている<br />
+事情も、<wbr>危険を<wbr>抑える<wbr>工夫が<wbr>あるかどうかも<wbr>確かめないまま、<wbr>「早々に<wbr>廃止しないと<wbr>危ない」とまで<wbr>評価するのは、<wbr>技術的にも、<wbr>記事を<wbr>書いた<wbr>人たちに<wbr>対しても、<wbr>誠実ではないと<wbr>思う</li>
+<li>同じ<wbr>記事への<wbr>技術的な<wbr>心配は、<wbr>勝又さんの<wbr>ポストより<wbr>前に、<wbr>Zennの<wbr>コメント欄で、<wbr>根拠を<wbr>添えた<wbr>質問の<wbr>形で、<wbr>礼儀正しく<wbr>届けられていた<br />
+けれど、<wbr>目立ったのは<wbr>引用ポストの<wbr>ほうだった</li>
+<li>元記事が、<wbr>新しい<wbr>仕組みを<wbr>押し付ける<wbr>前に、<wbr>今の<wbr>利用者への<wbr>ヒアリングから<wbr>始めているのは<wbr>素晴らしい</li>
+</ul>
+<p>以下、<wbr>順番に<wbr>見ていきます</p>
+<hr />
+<h2>1. 元記事は<wbr>何を<wbr>したのか</h2>
+<p>まず、<wbr>元記事の<wbr>内容を<wbr>整理しておきます</p>
+<h3>1-1. 2つの<wbr>ゴール</h3>
+<p>この<wbr>会社では、<wbr>アプリケーション本体は<wbr>ECS<wbr>（AWSの<wbr>コンテナを<wbr>管理する<wbr>サービス）<wbr>で<wbr>動かしていました<br />
+一方で、<wbr>「踏み台」のような<wbr>裏方の<wbr>サーバーは、<wbr>昔ながらの<wbr>EC2<wbr>（自分で<wbr>管理する<wbr>仮想サーバー）の<wbr>まま<wbr>残っていました</p>
+<p>踏み台と<wbr>いうのは、<wbr>本番環境の<wbr>データベースなどに<wbr>入る<wbr>ときに<wbr>経由する、<wbr>中継用の<wbr>マシンの<wbr>ことです<br />
+本番環境は<wbr>外から<wbr>直接入れないように<wbr>守られているので、<wbr>許可された<wbr>人だけが<wbr>踏み台を<wbr>通って<wbr>中に<wbr>入ります</p>
+<p>その<wbr>踏み台の<wbr>OSである<wbr>Amazon Linux 2の<wbr>サポートが<wbr>終わる<wbr>ことになりました<br />
+元記事は、<wbr>プロジェクトの<wbr>ゴールを<wbr>2つ挙げています</p>
+<ol>
+<li>Amazon Linux 2の<wbr>サポート終了に<wbr>対応する<wbr>こと</li>
+<li>踏み台と<wbr>Ansible<wbr>（サーバーの<wbr>設定を<wbr>自動化する<wbr>ツール）の<wbr>実行環境を<wbr>分けて、<wbr>セキュリティを<wbr>上げる<wbr>こと</li>
+</ol>
+<p>あわせて、<wbr>接続方法を<wbr>SSHから<wbr>AWS CLIと<wbr>SSMに<wbr>統一する<wbr>ことも<wbr>決めています<br />
+新しい<wbr>踏み台の<wbr>入り口は、<wbr>筆者が<wbr>今回、<wbr>自分で<wbr>設計した<wbr>ものだと<wbr>いう<wbr>ことです</p>
+<h3>1-2. 作る<wbr>前に、<wbr>利用者全員に<wbr>聞いた</h3>
+<p>筆者は、<wbr>移行先の<wbr>仕組みを<wbr>決める<wbr>前に、<wbr>踏み台を<wbr>使っている<wbr>人全員に<wbr>アンケートを<wbr>取っています<br />
+どの<wbr>踏み台を<wbr>使っているか、<wbr>何に<wbr>つなぐ<wbr>ために<wbr>使っているか、<wbr>踏み台の<wbr>上で<wbr>何を<wbr>しているか、<wbr>SSH鍵の<wbr>廃止に<wbr>懸念は<wbr>あるか、の<wbr>4つです</p>
+<p>上手いと<wbr>思ったのは、<wbr>3つ目の<wbr>聞き方です<br />
+移行先の<wbr>コンテナは、<wbr>止めると<wbr>中身が<wbr>すべて<wbr>消えます<br />
+そこで、<wbr>「ファイルの<wbr>保存」<wbr>「独自の<wbr>ツール」<wbr>「定期実行の<wbr>処理」の<wbr>3つに<wbr>ついて、<wbr>「コンテナに<wbr>すると<wbr>消える、<wbr>動かなくなる」と<wbr>明記したうえで<wbr>聞いたそうです<br />
+漠然と<wbr>「何を<wbr>していますか？」と<wbr>聞くのではなく、<wbr>答える<wbr>側が<wbr>自分の<wbr>使い方と<wbr>照らし合わせて<wbr>答えられるように、<wbr>質問を<wbr>作っているわけです</p>
+<p>この<wbr>結果を<wbr>もとに、<wbr>筆者は<wbr>「中に<wbr>何も<wbr>残さない<wbr>コンテナに<wbr>してよい」と、<wbr>根拠を<wbr>持って<wbr>判断しています<br />
+当初は<wbr>EC2への<wbr>載せ替えを<wbr>計画していたのが、<wbr>この<wbr>ヒアリングと<wbr>基本設計を<wbr>経て、<wbr>Fargate<wbr>（サーバーを<wbr>自分で<wbr>管理しなくても<wbr>コンテナを<wbr>動かせる<wbr>AWSの<wbr>サービス）に<wbr>変わりました</p>
+<h3>1-3. 新しい<wbr>構成と、<wbr>2つの<wbr>入り口</h3>
+<p>新しい<wbr>踏み台は、<wbr>インターネットから<wbr>隔離された<wbr>場所に<wbr>置かれ、<wbr>外から<wbr>入ってくる<wbr>通信は<wbr>一切<wbr>受け付けません<br />
+接続できるかどうかは<wbr>AWSの<wbr>ログイン権限<wbr>（IAM）で<wbr>決まり、<wbr>誰が<wbr>いつ接続したかは<wbr>AWS側<wbr>（CloudTrail）に<wbr>記録が<wbr>残ります</p>
+<p>人が<wbr>踏み台に<wbr>入る<wbr>経路は<wbr>2つです<br />
+元記事には<wbr>「人が<wbr>入る<wbr>経路は<wbr>ECS Execと<wbr>SSM Session Managerの<wbr>2つだけ」と<wbr>書かれています</p>
+<ul>
+<li><strong>コンテナの<wbr>中に<wbr>入って<wbr>コマンドを<wbr>打つとき</strong>：ECS Execを<wbr>使う<br />
+打った<wbr>コマンドと<wbr>出力は、<wbr>監査ログに<wbr>残る</li>
+<li><strong>データベースに<wbr>つなぐ<wbr>とき</strong>：SSM Session Managerで<wbr>ポートフォワードを<wbr>張り、<wbr>手元の<wbr>PCの<wbr>DBツールから<wbr>つなぐ<br />
+接続先には<wbr>本番環境も<wbr>含まれる</li>
+</ul>
+<hr />
+<h2>2. 勝又さんの<wbr>指摘</h2>
+<p>勝又さんの<wbr>引用ポストは、<wbr>自分の<wbr>案件での<wbr>やり方を<wbr>紹介する<wbr>形で<wbr>書かれています<br />
+要約すると<wbr>こうです</p>
+<p><strong>勝又さんの<wbr>案件での<wbr>やり方</strong></p>
+<ul>
+<li>踏み台は<wbr>常に<wbr>起動させて<wbr>おくのではなく、<wbr>専用の<wbr>スクリプトから<wbr>作業の<wbr>たびに<wbr>起動して、<wbr>ECS Execで<wbr>ログインする</li>
+<li>Session Managerでの<wbr>接続は<wbr>許可せず、<wbr>ECS Execでの<wbr>接続だけ許可する</li>
+<li>スクリプトの<wbr>終了時か、<wbr>一定<wbr>時間が<wbr>経ったら<wbr>自動で<wbr>止める</li>
+<li>SSMに<wbr>よる<wbr>ポートフォワードは<wbr>許可しない</li>
+</ul>
+<p><strong>その<wbr>理由</strong></p>
+<ul>
+<li>使っていない<wbr>時間の<wbr>コストを<wbr>削れる</li>
+<li>ECS Execを<wbr>使うと<wbr>コンテナの<wbr>ファイルを<wbr>読み取り専用に<wbr>できないので、<wbr>常駐させず、<wbr>作業の<wbr>たびに<wbr>捨てる<wbr>方が<wbr>安全</li>
+<li>長時間の<wbr>作業が<wbr>必要なら、<wbr>Fargateより、<wbr>ライフサイクルを<wbr>制御しやすい<wbr>EC2を<wbr>その<wbr>都度立てる<wbr>方が<wbr>向いている</li>
+<li>ポートフォワードを<wbr>許可すると、<wbr>本番DBの<wbr>認証情報を<wbr>手元の<wbr>PCで<wbr>扱うことになり、<wbr>漏れる<wbr>危険が<wbr>高まる</li>
+<li>手元の<wbr>PC上の<wbr>任意の<wbr>プログラムから、<wbr>本番DBに<wbr>アクセスできる<wbr>経路が<wbr>生まれる</li>
+</ul>
+<p>そのうえで、<wbr>こう<wbr>結んでいます</p>
+<blockquote>
+<p>と<wbr>いう<wbr>非常に<wbr>大きな<wbr>セキュリティリスクが<wbr>発生するので、<wbr>どういった<wbr>事情で<wbr>ローカル環境での<wbr>本番DB認証情報の<wbr>取り扱いを<wbr>許可しているのか<wbr>分かりませんが、<wbr>現在の<wbr>大サイバー攻撃時代には<wbr>この<wbr>方式は<wbr>早々に<wbr>廃止しないと<wbr>危ないのではないかなと<wbr>思ったです。</p>
+</blockquote>
+<p>「非常に<wbr>大きな<wbr>セキュリティリスク」は、<wbr>ポートフォワードの<wbr>2つの<wbr>危険<wbr>（認証情報を<wbr>手元で<wbr>扱う、<wbr>任意の<wbr>プログラムから<wbr>届く）を<wbr>指しています<br />
+言葉の<wbr>上では<wbr>「印象ですかねー」<wbr>「危ないのではないかなと<wbr>思ったです」と、<wbr>断定は<wbr>避けています</p>
+<hr />
+<h2>3. 指摘を<wbr>検証する</h2>
+<h3>3-1. ポートフォワードの<wbr>危険は<wbr>本物</h3>
+<p>まず、<wbr>勝又さんが<wbr>挙げた<wbr>2つの<wbr>危険は、<wbr>どちらも<wbr>本物です<br />
+元記事の<wbr>構成では、<wbr>本番環境への<wbr>ポートフォワードも<wbr>できるので、<wbr>この<wbr>危険は<wbr>IAMの<wbr>設定などとは<wbr>関係なく<wbr>成り<wbr>立ちます</p>
+<p>「PCを<wbr>完全に<wbr>乗っ取られたら、<wbr>勝又さんの<wbr>やり方でも<wbr>防げない」と<wbr>いう<wbr>見方も<wbr>できます<br />
+乗っ取られた<wbr>PCからは、<wbr>ECS Execの<wbr>ターミナルを<wbr>操ることもできるからです<br />
+でも、<wbr>セキュリティ対策は、<wbr>最悪の<wbr>場合に<wbr>差が<wbr>出ないからと<wbr>いって、<wbr>意味が<wbr>ないわけではありません<br />
+攻撃の<wbr>強さを<wbr>分けて<wbr>考えると、<wbr>こうなります</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>攻撃の<wbr>強さ</th>
+<th>元記事の<wbr>やり方</th>
+<th>勝又さんの<wbr>やり方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCの<wbr>ファイルや<wbr>保存された<wbr>パスワードを<wbr>盗むだけ</td>
+<td>DBの<wbr>認証情報が<wbr>盗まれうる<wbr></td>
+<td>PCに<wbr>DBの<wbr>認証情報が<wbr>ないので、<wbr>DBの<wbr>認証情報は<wbr>盗まれに<wbr>くい</td>
+</tr>
+<tr>
+<td>開いている<wbr>トンネルを<wbr>横から<wbr>使う<wbr></td>
+<td>トンネルが<wbr>開いていれば、<wbr>DBに<wbr>届く<wbr></td>
+<td>トンネルが<wbr>ないので、<wbr>届かない<wbr></td>
+</tr>
+<tr>
+<td>PCを<wbr>完全に<wbr>乗っ取る<wbr></td>
+<td>DBに<wbr>届く<wbr></td>
+<td>踏み台を<wbr>操られれば、<wbr>DBに<wbr>届く</td>
+</tr>
+<tr>
+<td>ただし操作は<wbr>監査ログに<wbr>残る<wbr></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>攻撃以外にも、<wbr>勝又さんの<wbr>やり方には<wbr>利点が<wbr>あります</p>
+<ul>
+<li>手元で<wbr>動かしている<wbr>アプリや<wbr>テスト、<wbr>あるいは<wbr>AIエージェントが、<wbr>たまたま<wbr>開いていた<wbr>トンネルを<wbr>通って、<wbr>誤って<wbr>本番DBに<wbr>つないでしまう<wbr>事故が<wbr>起きない</li>
+<li>クエリの<wbr>結果や<wbr>データの<wbr>書き出しが、<wbr>手元の<wbr>PCに<wbr>残りにくい</li>
+<li>元記事の<wbr>ポートフォワードは、<wbr>転送先の<wbr>ホストを<wbr>利用者が<wbr>指定できる<br />
+踏み台から<wbr>届く<wbr>範囲なら、<wbr>DB以外の<wbr>サーバーにも<wbr>トンネルを<wbr>張れてしまうが、<wbr>ポートフォワードを<wbr>禁止すれば<wbr>これも<wbr>起きない</li>
+</ul>
+<p>ここまでは、<wbr>勝又さんの<wbr>指摘に<wbr>十分な<wbr>根拠が<wbr>あります</p>
+<h3>3-2. わからないのは<wbr>「事情」と<wbr>「危険を<wbr>抑える<wbr>工夫」</h3>
+<p>では、<wbr>「随分と<wbr>リスクの<wbr>高い<wbr>方式」<wbr>「早々に<wbr>廃止しないと<wbr>危ない」と<wbr>いう<wbr>評価は<wbr>どうでしょうか</p>
+<p>ポートフォワードの<wbr>危険の<wbr>大きさは、<wbr>次のような<wbr>工夫で<wbr>大きく<wbr>変わります</p>
+<ul>
+<li>DBの<wbr>認証情報を<wbr>使い捨てに<wbr>しているか<wbr>（たとえば、<wbr>AWSの<wbr>権限で<wbr>発行する、<wbr>15分ほどで<wbr>切れる<wbr>一時的な<wbr>認証を<wbr>使う）</li>
+<li>開発者の<wbr>DBユーザーの<wbr>権限を、<wbr>読み取りだけなどに<wbr>絞っているか</li>
+<li>開発者の<wbr>PCを、<wbr>会社と<wbr>して<wbr>管理しているか</li>
+<li>DB側の<wbr>監査ログで、<wbr>誰が<wbr>何を<wbr>したかを<wbr>記録しているか</li>
+</ul>
+<p>元記事には、<wbr>最後の<wbr>DB側の<wbr>監査ログに<wbr>ついては<wbr>「クエリの<wbr>記録は<wbr>DB側の<wbr>監査ログに<wbr>任せている」と<wbr>書かれています<br />
+ほかの<wbr>3つに<wbr>ついては、<wbr>書かれていません</p>
+<p>そして、<wbr>そもそも<wbr>本番DBに<wbr>手元から<wbr>つなぐ<wbr>必要が<wbr>どれくらい<wbr>あるのかと<wbr>いう<wbr>「事情」も、<wbr>書かれていません</p>
+<p>つまり、<wbr>記事を<wbr>読む<wbr>側から<wbr>わかるのは、<wbr>「ポートフォワードと<wbr>いう、<wbr>危険を<wbr>含む方式を<wbr>使っている」<wbr>ところまでです<br />
+それが<wbr>どの<wbr>くらい<wbr>危ないのかは、<wbr>書かれていない<wbr>工夫と<wbr>事情次第で、<wbr>「早々に<wbr>廃止すべき」にも<wbr>なれば、<wbr>「よく<wbr>ある<wbr>方式で、<wbr>もっと<wbr>固く<wbr>する<wbr>余地が<wbr>ある」にも<wbr>なります</p>
+<p>勝又さん<wbr>自身、<wbr>「どういった<wbr>事情で<wbr>〜許可しているのか<wbr>分かりませんが」と、<wbr>わからない<wbr>ことを<wbr>認めています<br />
+それでも、<wbr>そこから<wbr>「早々に<wbr>廃止しないと<wbr>危ない」まで<wbr>進んでいます<br />
+私が<wbr>引っかかっていたのは、<wbr>ここでした</p>
+<h3>3-3. もう<wbr>1つの<wbr>論点：正面玄関と<wbr>通用口</h3>
+<p>実は、<wbr>元記事の<wbr>構成には、<wbr>勝又さんが<wbr>触れていない、<wbr>もう<wbr>1つの<wbr>論点が<wbr>あります<br />
+ECS Execと<wbr>Session Managerの<wbr>関係です</p>
+<ul>
+<li><strong>SSM</strong>（AWS Systems Manager）<wbr>：サーバーを<wbr>管理する<wbr>ための、<wbr>AWSの<wbr>大きな<wbr>サービスの<wbr>名前</li>
+<li><strong>Session Manager</strong>：SSMの<wbr>中の<wbr>機能の<wbr>1つ<br />
+サーバーや<wbr>コンテナに<wbr>接続して、<wbr>シェルを<wbr>開いたり、<wbr>ポートフォワードを<wbr>張ったりできる</li>
+<li><strong>ECS Exec</strong>：ECSの<wbr>機能<br />
+中身では<wbr>Session Managerを<wbr>使って<wbr>コンテナに<wbr>接続している<br />
+そこに<wbr>「この<wbr>コンテナに<wbr>入っていいか」の<wbr>権限確認と、<wbr>操作の<wbr>記録と<wbr>いう<wbr>関所を<wbr>足した<wbr>もの</li>
+</ul>
+<p>つまり、<wbr>Session Managerで<wbr>コンテナに<wbr>つなぐ<wbr>方法には、<wbr>ECS Execを<wbr>通す方法と、<wbr>通さない<wbr>方法の<wbr>2つが<wbr>あります<br />
+例えるなら、<wbr>ビルの<wbr>正面玄関<wbr>（<wbr>ECS Exec）には<wbr>受付と<wbr>入館記録が<wbr>あるのに、<wbr>同じ<wbr>ビルの<wbr>通用口<wbr>（Session Managerで<wbr>直接）も<wbr>開いている、と<wbr>いう<wbr>状態です</p>
+<p>AWSの<wbr>公式ドキュメントには、<wbr>こう<wbr>書かれています</p>
+<blockquote>
+<p>ECS Execを<wbr>使わずに、<wbr>コンテナで<wbr>SSMの<wbr>セッションを<wbr>始める<wbr>こともできますが、<wbr>その<wbr>場合、<wbr>セッションが<wbr>ログに<wbr>残らない<wbr>おそれが<wbr>あります。<wbr>（中略）<wbr>IAMポリシーで、<wbr>Amazon ECSの<wbr>タスクに<wbr>対する<code>ssm:start-session</code>アクションを<wbr>直接拒否して、<wbr>この<wbr>アクセスを<wbr>制限する<wbr>ことを<wbr>お勧めします。</p>
+<p>出典：<a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html#ecs-exec-limit-access-start-session">Amazon ECS開発者ガイド<wbr>「Limiting access to the Start Session action」</a>（訳は<wbr>筆者）</p>
+</blockquote>
+<p>ここで<wbr>「ログに<wbr>残らない」と<wbr>言っているのは、<wbr>ECS Execの<wbr>監査ログの<wbr>ことです<br />
+通用口から<wbr>入っても、<wbr>誰が<wbr>いつ接続したかは<wbr>CloudTrailに<wbr>残ります<br />
+残らない<wbr>おそれが<wbr>あるのは、<wbr>中で<wbr>打った<wbr>コマンドの<wbr>中身です</p>
+<p>元記事の<wbr>ポートフォワードは、<wbr>ECS Execを<wbr>通さずに、<wbr>タスクに<wbr>対して<wbr>直接Session Managerを<wbr>始めています<br />
+ECS Execには<wbr>ポートフォワードの<wbr>機能が<wbr>ないので、<wbr>ポートフォワードを<wbr>使う<wbr>以上、<wbr>通用口を<wbr>開けるしか<wbr>ありません<br />
+つまり、<wbr>元記事の<wbr>構成は、<wbr>AWSの<wbr>この<wbr>推奨ど<wbr>おりには<wbr>なっていません</p>
+<p>一方、<wbr>勝又さんの<wbr>やり方<wbr>（Session Managerを<wbr>禁止し、<wbr>ECS Execだけ許す）は、<wbr>結果と<wbr>して<wbr>この<wbr>推奨と<wbr>一致しています<br />
+ただし、<wbr>勝又さんは<wbr>Session Managerを<wbr>禁止する<wbr>理由を<wbr>書いていないので、<wbr>この<wbr>点を<wbr>意識していたかどうかは<wbr>わかりません</p>
+<h3>3-4. 通用口を<wbr>「半分だけ<wbr>閉める」こともできる</h3>
+<p>では、<wbr>元記事の<wbr>構成では、<wbr>通用口から<wbr>シェルを<wbr>開いて、<wbr>コマンドの<wbr>中身が<wbr>記録に<wbr>残らない<wbr>操作が<wbr>できてしまうのでしょうか</p>
+<p>これも、<wbr>記事からは<wbr>わかりません</p>
+<p>Session Managerでは、<wbr>IAMで<wbr>「どの<wbr>種類の<wbr>接続を<wbr>許すか」を<wbr>絞れます<br />
+たとえば、<wbr>ポートフォワード用の<wbr>接続だけを<wbr>許して、<wbr>シェルは<wbr>開かせない、と<wbr>いう<wbr>設定です<br />
+ただし、<wbr>注意点が<wbr>あります</p>
+<ul>
+<li>ポートフォワード用の<wbr>接続を<wbr>許可に<wbr>書くだけでは<wbr>足りない<br />
+既定では、<wbr>Session Managerを<wbr>許された<wbr>人は、<wbr>シェル用の<wbr>接続も<wbr>使えてしまう<br />
+種類の<wbr>確認を<wbr>強制する<wbr>条件<wbr>（<code>ssm:SessionDocumentAccessCheck</code>）も、<wbr>あわせて<wbr>設定する<wbr>必要が<wbr>ある</li>
+<li>そこまで<wbr>絞っても、<wbr>AWSの<wbr>推奨<wbr>（タスクへの<code>ssm:start-session</code>を<wbr>拒否）<wbr>ど<wbr>おりには<wbr>ならない</li>
+<li>転送先は<wbr>利用者が<wbr>指定できるので、<wbr>DB以外にも<wbr>届く<wbr>問題は<wbr>残る</li>
+</ul>
+<p>参考：<a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-sessiondocumentaccesscheck.html">AWS Systems Managerユーザーガイド<wbr>「Start a default shell session by specifying the default session document in IAM policies」</a></p>
+<p>元記事には、<wbr>IAMの<wbr>細かい<wbr>設定は<wbr>載っていないので、<wbr>ここまで<wbr>絞っているかどうかは<wbr>わかりません</p>
+<h3>3-5. まとめると</h3>
+<ul>
+<li>ポートフォワードの<wbr>危険は<wbr>本物で、<wbr>勝又さんの<wbr>指摘には<wbr>根拠が<wbr>ある</li>
+<li>ただ、<wbr>その<wbr>危険が<wbr>どの<wbr>くらい<wbr>大きいかは、<wbr>書かれていない<wbr>事情と<wbr>工夫次第</li>
+<li>通用口の<wbr>論点は、<wbr>勝又さんではなく、<wbr>後で<wbr>紹介する<wbr>コメント欄で<wbr>指摘されていた<br />
+こちらも、<wbr>IAMを<wbr>どこまで<wbr>絞っているか<wbr>次第</li>
+</ul>
+<p>どちらの<wbr>論点も、<wbr>記事を<wbr>読むだけでは<wbr>結論が<wbr>出ません<br />
+結論を<wbr>出すには、<wbr>聞くしかないのです</p>
+<hr />
+<h2>4. <wbr>「わからない」<wbr>とき、<wbr>どう<wbr>言うか</h2>
+<p>わからない<wbr>ことを<wbr>「印象です」と<wbr>断るのは、<wbr>それ自体は<wbr>誠実な<wbr>態度です<br />
+問題は、<wbr>断ったうえで、<wbr>確かめずに<wbr>「早々に<wbr>廃止しないと<wbr>危ない」と<wbr>いう<wbr>強い<wbr>結論まで<wbr>進んでしまった<wbr>ことだと<wbr>思います</p>
+<p>言葉の<wbr>上では<wbr>「印象」<wbr>「思った」と<wbr>断っている<br />
+けれど、<wbr>読む人に<wbr>届くのは<wbr>「この<wbr>記事の<wbr>構成は<wbr>危ない」と<wbr>いう<wbr>結論です<br />
+実際、<wbr>引用ポストを<wbr>読んだ<wbr>別の<wbr>人は、<wbr>「脆弱な<wbr>構成」と、<wbr>さらに<wbr>強い<wbr>言葉で<wbr>書いていました<br />
+多くの<wbr>人に<wbr>読まれる<wbr>立場からの<wbr>一言だからこそ、<wbr>確かめられないまま<wbr>強い<wbr>結論が<wbr>広まる<wbr>形に<wbr>なってしまったのだと<wbr>思います</p>
+<p>言葉の<wbr>上では<wbr>断っていても、もし<wbr>見立てが<wbr>外れていたとしたら、<wbr>記事を<wbr>書いた<wbr>人たちの<wbr>印象だけが<wbr>下がったまま<wbr>残ります<br />
+私は、<wbr>確かめないまま<wbr>強い<wbr>結論を<wbr>出す<wbr>この<wbr>振る<wbr>舞いには、<wbr>賛同できません</p>
+<p>ここで、<wbr>断って<wbr>おかなければならない<wbr>ことがあります<br />
+この<wbr>記事も、<wbr>勝又さんに<wbr>直接聞かずに、<wbr>私の<wbr>読者に<wbr>向けて<wbr>書いています<br />
+「相手に<wbr>届く<wbr>場所で<wbr>聞こう」と<wbr>書いて<wbr>おきながら、<wbr>自分は<wbr>そうしていない<br />
+その<wbr>意味では、<wbr>この<wbr>記事も<wbr>同じ<wbr>批判を<wbr>受けうる<wbr>ものです</p>
+<p>だから、<wbr>ここに<wbr>書いたのは、<wbr>公開されている<wbr>ポストを<wbr>読んで、<wbr>私に<wbr>そう<wbr>見えた、と<wbr>いう<wbr>ことです<br />
+勝又さんが<wbr>誰に<wbr>向けて、<wbr>どんな<wbr>つもりであの<wbr>ポストを<wbr>書いたのか、<wbr>本当の<wbr>ところは<wbr>私には<wbr>わかりません<br />
+私の<wbr>読み違いが<wbr>あれば、<wbr>ぜひ教えていただきたいと<wbr>思っています</p>
+<p>それに、<wbr>勝又さんの<wbr>指摘から、<wbr>私自身が<wbr>学んだことも<wbr>多く<wbr>ありました<br />
+ポートフォワードの<wbr>危険も、<wbr>ECS Execでは<wbr>ファイルを<wbr>読み取り専用に<wbr>できない<wbr>ことも、<wbr>勝又さんの<wbr>ポストを<wbr>きっかけに<wbr>調べて、<wbr>初めてきちんと<wbr>理解しました<br />
+指摘の<wbr>中身<wbr>その<wbr>ものを<wbr>否定したいわけではありません</p>
+<p>では、<wbr>わからない<wbr>とき、<wbr>どう<wbr>言えば<wbr>よかったのでしょうか</p>
+<p>答えは<wbr>単純だと<wbr>思います<br />
+聞けば<wbr>よかったのです</p>
+<p><strong>「どういう<wbr>事情で、<wbr>ローカルからの<wbr>本番DBへの<wbr>接続を<wbr>許可していますか？<wbr>　認証情報は<wbr>どう<wbr>扱っていますか？」</strong></p>
+<p>事情が<wbr>あれば、<wbr>筆者は<wbr>答えられます<br />
+工夫が<wbr>なければ、<wbr>「そこは<wbr>考えていませんでした」と<wbr>直せます<br />
+どちらでも、<wbr>読んでいる<wbr>人も<wbr>含めて、<wbr>全員が<wbr>得を<wbr>します</p>
+<p>そして<wbr>実は、<wbr>こういう<wbr>質問を<wbr>していた<wbr>人たちが<wbr>いました</p>
+<hr />
+<h2>5. コメント欄に<wbr>あった、<wbr>本当に<wbr>必要な<wbr>指摘</h2>
+<p>元記事の<wbr>Zennの<wbr>コメント欄には、<wbr>3件の<wbr>コメントが<wbr>並んでいます<br />
+どれも、<wbr>勝又さんの<wbr>引用ポストより<wbr>前に<wbr>投稿された<wbr>ものです</p>
+<h3>techuさん</h3>
+<blockquote>
+<p>ECSの<wbr>ドキュメントでは、<wbr>execute-command以外で<wbr>開始された<wbr>SSMセッションは<wbr>ECS Execの<wbr>ログ対象外と<wbr>説明されていました。<wbr>ポートフォワード用に<wbr>ssm:StartSessionを<wbr>許可する<wbr>場合、<wbr>利用できる<wbr>セッションドキュメントの<wbr>制限などで、<wbr>監査対象外の<wbr>シェルセッションを<wbr>防ぐ<wbr>構成に<wbr>されていますか？</p>
+</blockquote>
+<p>3-3と<wbr>3-4で<wbr>見た、<wbr>通用口の<wbr>論点<wbr>その<wbr>ものです</p>
+<ul>
+<li>根拠を<wbr>示している<wbr>：<wbr>「ECSの<wbr>ドキュメントでは〜と<wbr>説明されていました」</li>
+<li>心配の<wbr>条件を<wbr>絞っている<wbr>：<wbr>「ポートフォワード用に<wbr>ssm:StartSessionを<wbr>許可する<wbr>場合」</li>
+<li>対策の<wbr>候補を<wbr>添えている<wbr>：<wbr>「利用できる<wbr>セッションドキュメントの<wbr>制限などで」</li>
+<li>最後を<wbr>質問で<wbr>終えている<wbr>：<wbr>「防ぐ<wbr>構成に<wbr>されていますか？」</li>
+</ul>
+<p>半分だけ<wbr>閉めている<wbr>可能性まで<wbr>踏まえたうえで、<wbr>決めつけずに<wbr>聞いています<br />
+記事を<wbr>読むだけでは<wbr>結論が<wbr>出ない<wbr>点を、<wbr>筆者が<wbr>答えられる<wbr>形で<wbr>渡しているのです</p>
+<h3>nookumaさん</h3>
+<blockquote>
+<p>興味深い<wbr>記事を<wbr>ありがとう<wbr>ございます。<wbr>ECS Fargateと<wbr>ECS Exec、<wbr>SSMを<wbr>組み合わせる<wbr>ことで、<wbr>SSH鍵や<wbr>インバウンドポートを<wbr>排除している<wbr>点は<wbr>非常に<wbr>参考に<wbr>なりました。</p>
+<p>一点、<wbr>prd環境の<wbr>bastionと<wbr>ansibleを<wbr>24時間<wbr>稼働させている<wbr>点が<wbr>気に<wbr>なりました。</p>
+<p>dev/stgは<wbr>夜間停止されているとの<wbr>ことですが、<wbr>prdに<wbr>ついても<wbr>常時稼働させる<wbr>必然性が<wbr>あるのでしょうか？</p>
+<p>（中略）</p>
+<p>利便性と<wbr>セキュリティの<wbr>トレードオフに<wbr>なるとは<wbr>思いますが、<wbr>prdも<wbr>含めて<wbr>オンデマンド起動・<wbr>自動停止と<wbr>する<wbr>設計に<wbr>ついて、<wbr>検討された<wbr>ことが<wbr>あればぜひ伺いたいです。</p>
+</blockquote>
+<p>提案の<wbr>中身は、<wbr>勝又さんの<wbr>「常時<wbr>起動させず、<wbr>作業の<wbr>たびに<wbr>起動して<wbr>自動で<wbr>止める」と<wbr>ほぼ<wbr>同じです<wbr>（nookumaさんが<wbr>挙げた<wbr>理由は、<wbr>管理経路が<wbr>使える<wbr>時間を<wbr>減らして<wbr>攻撃を<wbr>受けうる<wbr>範囲を<wbr>小さく<wbr>する<wbr>こと、です）</p>
+<ul>
+<li>まず、<wbr>良かった<wbr>点を<wbr>具体的に<wbr>挙げている</li>
+<li>「必然性が<wbr>あるのでしょうか？」と、<wbr>相手の<wbr>事情を<wbr>聞いている</li>
+<li>代案を<wbr>出しつつ、<wbr>「トレードオフに<wbr>なるとは<wbr>思いますが」と、<wbr>相手の<wbr>判断の<wbr>余地を<wbr>残している</li>
+<li>「検討された<wbr>ことが<wbr>あればぜひ伺いたいです」で<wbr>締めている</li>
+</ul>
+<h3>sogaohさん</h3>
+<blockquote>
+<p>よろしかったら<wbr>参照いただければ、と<wbr>思いました<wbr>（2年前くらいに<wbr>書いた<wbr>ものです）</p>
+</blockquote>
+<p>自分が<wbr>以前<wbr>書いた、<wbr>Fargateの<wbr>踏み台に<wbr>ついての<wbr>Zennの<wbr>本を、<wbr>リンクで<wbr>差し出しています<br />
+押し付けずに、<wbr>材料だけを<wbr>渡す形です</p>
+<h3>目立たない<wbr>場所で、<wbr>行儀よく</h3>
+<p>同じ<wbr>記事を<wbr>読んで、<wbr>技術的な<wbr>心配を<wbr>した<wbr>人たちです<br />
+それが、<wbr>記事の<wbr>場所で、<wbr>筆者に<wbr>向けて、<wbr>問いの<wbr>形で、<wbr>しかも先に<wbr>届けられていました</p>
+<p>正直に<wbr>書くと、<wbr>私は<wbr>この<wbr>コメント欄を、しばらく<wbr>見ていませんでした<br />
+Xで<wbr>流れてきた<wbr>引用ポストばかりが<wbr>目に<wbr>入っていて、<wbr>本当に<wbr>必要な<wbr>指摘が、<wbr>こんなに<wbr>行儀よくなされていたことに、<wbr>気づかなかったのです</p>
+<p>強い<wbr>言葉の<wbr>発信ばかりが<wbr>目立って、<wbr>本当に<wbr>必要な<wbr>指摘は、<wbr>目立たない<wbr>場所で<wbr>静かに<wbr>置かれている<br />
+私は<wbr>それが、<wbr>とても<wbr>残念です</p>
+<hr />
+<h2>6. 元記事に<wbr>ついて<wbr>思う<wbr>こと</h2>
+<p>最後に、<wbr>元記事に<wbr>ついても<wbr>書いて<wbr>おきます</p>
+<p>通用口を<wbr>どう<wbr>扱うかは、<wbr>筆者の<wbr>仕事の<wbr>範囲の<wbr>話だと<wbr>思います<br />
+接続方法を<wbr>SSMに<wbr>統一し、<wbr>ポートフォワードの<wbr>ために<wbr>通用口を<wbr>開けたのは、<wbr>筆者が<wbr>今回設計した<wbr>入り口の<wbr>一部だからです<br />
+techuさんの<wbr>質問に、<wbr>筆者が<wbr>どう<wbr>答えるのかは、<wbr>私も<wbr>知りたい<wbr>ところです</p>
+<p>一方で、<wbr>「開発者が<wbr>手元の<wbr>PCから<wbr>本番DBに<wbr>接続する」と<wbr>いう<wbr>運用<wbr>その<wbr>ものを<wbr>見直すのは、<wbr>また<wbr>別の<wbr>話だと<wbr>思います<br />
+元記事の<wbr>ゴールは、<wbr>OSの<wbr>サポート終了への<wbr>対応と、<wbr>踏み台と<wbr>Ansibleの<wbr>実行環境を<wbr>分ける<wbr>ことでした<br />
+運用の<wbr>見直しは、<wbr>開発チームの<wbr>仕事の<wbr>進め方を<wbr>変える<wbr>話で、<wbr>利用者との<wbr>合意が<wbr>要ります<br />
+OSの<wbr>サポート終了と<wbr>いう<wbr>期限の<wbr>ある<wbr>作業に<wbr>混ぜると、<wbr>両方が<wbr>遅れかねません<br />
+まず<wbr>今の<wbr>使い方を<wbr>壊さずに<wbr>移し、<wbr>運用の<wbr>見直しは<wbr>別の<wbr>プロジェクトと<wbr>して、<wbr>開発チームを<wbr>巻き込んで<wbr>進める<br />
+その<wbr>順番は<wbr>理にかなっていると<wbr>思います</p>
+<p>そして、<wbr>どちらに<wbr>進むに<wbr>しても、<wbr>元記事の<wbr>ヒアリング結果が<wbr>足場に<wbr>なります<br />
+誰が<wbr>何の<wbr>ために<wbr>踏み台を<wbr>使っているのかが<wbr>わからなければ、<wbr>通用口を<wbr>閉めた<wbr>ときに<wbr>誰が<wbr>困るのかも、<wbr>ポートフォワードを<wbr>やめた<wbr>ときに<wbr>誰が<wbr>困るのかもわからないからです</p>
+<p>惜しかった<wbr>ところを<wbr>挙げるなら、<wbr>ヒアリングの<wbr>「主な<wbr>接続先は<wbr>データベース」と<wbr>いう<wbr>結果を、<wbr>そのまま<wbr>「ポートフォワードで<wbr>代替する」に<wbr>つなげている<wbr>点です<br />
+そこで、<wbr>ポートフォワードの<wbr>危険や<wbr>通用口を<wbr>どう<wbr>扱ったのかに<wbr>ついて<wbr>一言<wbr>あれば、<wbr>コメント欄の<wbr>質問も、<wbr>勝又さんの<wbr>指摘も、<wbr>違う<wbr>形に<wbr>なっていたかもしれません</p>
+<p>とはいえ、<wbr>これは<wbr>アドベントカレンダーの<wbr>一記事です<br />
+あらゆる<wbr>角度からの<wbr>指摘を<wbr>先回りして<wbr>書いて<wbr>おく<wbr>ことを<wbr>求めるのは、<wbr>酷だとも<wbr>思います<br />
+記事の<wbr>最後で、<wbr>筆者は<wbr>踏み台を<wbr>作るより、<wbr>使っている<wbr>人に<wbr>移って<wbr>もらう<wbr>ことや、<wbr>古い<wbr>ものを<wbr>消し切る<wbr>ことの<wbr>ほうが<wbr>難しかった、と<wbr>振り<wbr>返っています<br />
+実際に<wbr>手を<wbr>動かした<wbr>人の<wbr>言葉だと<wbr>思います</p>
+<hr />
+<h2>おわりに</h2>
+<p>この<wbr>件で<wbr>私が<wbr>言いたかったのは、<wbr>勝又さんの<wbr>指摘が<wbr>技術的に<wbr>正しいか<wbr>どうかではありません<br />
+「わからない<wbr>とき、<wbr>どう<wbr>言うか」です</p>
+<p>わからない<wbr>部分を、<wbr>悪い方に<wbr>見積もって<wbr>強い<wbr>言葉で<wbr>評価するのも、<wbr>良い方に<wbr>見積もって<wbr>「言い過ぎだ」と<wbr>退けるのも、<wbr>根っこは<wbr>同じです<br />
+どちらも、<wbr>確かめていません</p>
+<p>確かめる<wbr>方法は、<wbr>いつも<wbr>すぐ<wbr>そこに<wbr>あります<br />
+相手に<wbr>届く<wbr>場所で、<wbr>礼儀を<wbr>もって、<wbr>聞く<wbr>ことです<br />
+コメント欄の<wbr>3人は、<wbr>それを<wbr>していました</p>
+<p>技術的に<wbr>正しい<wbr>ことを<wbr>言えるのと<wbr>同じ<wbr>くらい、<wbr>それは<wbr>技術者に<wbr>とって<wbr>大事な<wbr>力なのだと<wbr>思います</p>
+<script>
+(function(){var r=document.documentElement.dataset.theme,d=r?r==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+if(d)document.querySelectorAll(".twitter-tweet").forEach(function(e){e.dataset.theme="dark"})})();
+</script>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+<p class="back"><a href="/">トップに戻る</a></p></main>
+<footer class="ft wrap">
+<p>© mktoho<br>このサイトは Claude と一緒に作りました</p>
+</footer>
+</body>
+</html>
