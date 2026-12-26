@@ -15,12 +15,18 @@ lines: as-is
 すごいという声と、大丈夫なのかという声の両方が上がりました
 
 それから7か月たった12月23日、Qiitaに[「技術者倫理のないバイブコーダー増えすぎじゃないですか？？」](https://qiita.com/Michinosuke/items/beec25c79b2183e32cb9)という記事が出ました  
+
+card: https://qiita.com/Michinosuke/items/beec25c79b2183e32cb9 | https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Farticle-ogp-background-afbab5eb44e0b055cce1258705637a91.png%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFtYXpvbmF3cy5jb20lMkYwJTJGMjI3NzkxJTJGcHJvZmlsZS1pbWFnZXMlMkYxNTUwNDUzNDEwP2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz0zNDNiYjc4YjNhNjdkNTUyNmJhNzZhNmEyMWUwYjViZg%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D5ecd17431dfeabc4d71180a86f816725?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9JUU2JThBJTgwJUU4JUExJTkzJUU4JTgwJTg1JUU1JTgwJUFCJUU3JTkwJTg2JUUzJTgxJUFFJUUzJTgxJUFBJUUzJTgxJTg0JUUzJTgzJTkwJUUzJTgyJUE0JUUzJTgzJTk2JUUzJTgyJUIzJUUzJTgzJUJDJUUzJTgzJTgwJUUzJTgzJUJDJUU1JUEyJTk3JUUzJTgxJTg4JUUzJTgxJTk5JUUzJTgxJThFJUUzJTgxJTk4JUUzJTgyJTgzJUUzJTgxJUFBJUUzJTgxJTg0JUUzJTgxJUE3JUUzJTgxJTk5JUUzJTgxJThCJUVGJUJDJTlGJUVGJUJDJTlGJnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMxRTIxMjEmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9NzBhNGViYjMwM2Q3OWM3ZWIxOTI1MDc5ZjQwYmYwNWQ&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBNaWNoaW5vc3VrZSZ0eHQtY29sb3I9JTIzMUUyMTIxJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dC1wYWQ9MCZzPWVjNDFlNjBkZWNmZmM2OGY2NzhhZWFhZGFmZGUyYzVj&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=123956ccfa8e2eeba3e9f1186f9a5b5e | 技術者倫理のないバイブコーダー増えすぎじゃないですか？？ | Qiita
+
 その中で、「公開されていないAPIを叩いてしまうパターン」としてこの件が挙げられています  
 書かれているのは、次のような評価です
 
 > 違法かどうかは、意見が分かれているようです。ただ、試した相手は自分のサーバーではなく、営業中の店舗なので、遊びの範疇を超えているとは思います。
 
 これに対してXで[「外からアクセスできる時点でそれは公開APIなんだと思いますが」](https://x.com/connect24h/status/2135873934658871588)という反応があり、議論が広がりました  
+
+x: https://x.com/connect24h/status/2135873934658871588 connect24hさんのポスト（X）
+
 家の鍵が開いていたら入っていいのか  
 いや、備え付けのスリッパの代わりに自作のスリッパで入るようなものだ  
 利用規約はあるのか、ないのか。そういう話です
@@ -88,6 +94,8 @@ lines: as-is
 
 利用規約があるかないかも争点になっていました  
 規約を示して同意を取っているなら不正といえるが、サイゼリヤのアプリにそのような手続きはない、という[指摘](https://x.com/cubbit2/status/2136445046568456641)があり、不正とはいえないという結論には賛成です
+
+x: https://x.com/cubbit2/status/2136445046568456641 Cubbitさんのポスト（X）
 
 ただ、そこから「規約がないのが問題だ」「規約を作ればいい」と進む話には乗れません  
 規約を作ったとして、それは機能するのでしょうか
