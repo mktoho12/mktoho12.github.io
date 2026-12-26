@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サイゼリヤのAPIを叩いた人は悪くない | mktoho</title>
+<meta name="description" content="サイゼリヤの注文システムを解析して、自作のアプリから注文した人は、何も悪いことをしていないと私は思っています">
+<meta property="og:title" content="サイゼリヤのAPIを叩いた人は悪くない | mktoho">
+<meta property="og:site_name" content="mktoho">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:description" content="サイゼリヤの注文システムを解析して、自作のアプリから注文した人は、何も悪いことをしていないと私は思っています">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mktoho.dev/notes/saizeriya-api/">
+<meta property="og:image" content="https://mktoho.dev/og.png">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mktoho12">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="hd hd-note"><div class="wrap hd-in">
+<p class="nm"><a href="/"><img src="/assets/icon.png" alt="" width="40" height="40">mktoho</a></p>
+<h1 class="lede">サイゼリヤの<wbr>APIを<wbr>叩いた<wbr>人は<wbr>悪くない</h1>
+<p class="meta"><time datetime="2026-12-26">2026-12-26</time></p>
+</div></header><main class="wrap prose">
+<p>サイゼリヤの<wbr>注文システムを<wbr>解析して、<wbr>自作の<wbr>アプリから<wbr>注文した<wbr>人は、<wbr>何も<wbr>悪い<wbr>ことを<wbr>していないと<wbr>私は<wbr>思っています</p>
+<p>なので、<wbr>「技術者倫理的に<wbr>アウト、<wbr>もしくは<wbr>グレー」な<wbr>例の<wbr>一覧に<wbr>この<wbr>件が<wbr>並んでいるのが<wbr>気に入らなかったです<br />
+この<wbr>記事では、<wbr>何が<wbr>どう気に入らないのかを、<wbr>しつこく<wbr>書いていきます</p>
+<h2>何が<wbr>あったのか</h2>
+<p>2026年5月、<wbr>ある<wbr>高校生の<wbr>開発者が、<wbr>サイゼリヤの<wbr>スマホ注文の<wbr>仕組みを<wbr>解析しました<br />
+そして<wbr>自作の<wbr>アプリから<wbr>注文し、<wbr>AIに<wbr>デザートを<wbr>選ばせ、<wbr>会計まで<wbr>済ませたとXに<wbr>投稿しました<br />
+すごいと<wbr>いう<wbr>声と、<wbr>大丈夫なのかと<wbr>いう<wbr>声の<wbr>両方が<wbr>上がりました</p>
+<p>それから<wbr>7か<wbr>月たった<wbr>12月23日、<wbr>Qiitaに<a href="https://qiita.com/Michinosuke/items/beec25c79b2183e32cb9">「技術者倫理の<wbr>ない<wbr>バイブコーダー増えすぎじゃないですか？？」</a>と<wbr>いう<wbr>記事が<wbr>出ました<br />
+その<wbr>中で、<wbr>「公開されていない<wbr>APIを<wbr>叩いてしまう<wbr>パターン」と<wbr>して<wbr>この<wbr>件が<wbr>挙げられています<br />
+書かれているのは、<wbr>次のような<wbr>評価です</p>
+<blockquote>
+<p>違法か<wbr>どうかは、<wbr>意見が<wbr>分かれているようです。<wbr>ただ、<wbr>試した<wbr>相手は<wbr>自分の<wbr>サーバーではなく、<wbr>営業中の<wbr>店舗なので、<wbr>遊びの<wbr>範疇を<wbr>超えているとは<wbr>思います。</p>
+</blockquote>
+<p>これに<wbr>対して<wbr>Xで<a href="https://x.com/connect24h/status/2135873934658871588">「外から<wbr>アクセスできる<wbr>時点で<wbr>それは<wbr>公開APIなんだと<wbr>思いますが」</a>と<wbr>いう<wbr>反応が<wbr>あり、<wbr>議論が<wbr>広がりました<br />
+家の<wbr>鍵が<wbr>開いていたら<wbr>入っていいのか<br />
+いや、<wbr>備え付けの<wbr>スリッパの<wbr>代わりに<wbr>自作の<wbr>スリッパで<wbr>入るような<wbr>ものだ<br />
+利用規約は<wbr>あるのか、<wbr>ないのか。<wbr>そういう<wbr>話です</p>
+<h2>リクエストを<wbr>送る<wbr>ことの、<wbr>何が<wbr>悪いのか</h2>
+<p>そもそも<wbr>私には、<wbr>ここが<wbr>分かりませんでした</p>
+<p>インターネットでも<wbr>イントラネットでも、<wbr>ネットワークの<wbr>中に<wbr>いれば<wbr>届く<wbr>サーバーが<wbr>あります<br />
+そこに<wbr>リクエストを<wbr>送る。<wbr>サーバーは、<wbr>応えるか<wbr>断るかを<wbr>決める。<wbr>Webは<wbr>そういう<wbr>前提で<wbr>作られています<br />
+送られたくないなら、<wbr>認証などの<wbr>仕組みを<wbr>用意するのが<wbr>本来の<wbr>筋でしょう</p>
+<p>家の<wbr>鍵の<wbr>たとえが<wbr>しっくりこないのも、<wbr>この<wbr>ためです<br />
+家は、<wbr>他人が<wbr>入ってこないのが<wbr>当たり前の<wbr>場所です<br />
+一方、<wbr>注文用の<wbr>サーバーは、<wbr>見知らぬ<wbr>客からの<wbr>リクエストを<wbr>受け取る<wbr>ために<wbr>置かれています<br />
+用途から<wbr>して<wbr>逆なのです</p>
+<p>誤解されたくないので<wbr>書いて<wbr>おくと、<wbr>「送れるのだから、<wbr>何を<wbr>しても<wbr>いい」と<wbr>言いたいわけではありません<br />
+送れる<wbr>ことと、<wbr>送った<wbr>結果に<wbr>責任が<wbr>ない<wbr>ことは<wbr>別です<br />
+自分の<wbr>意思で<wbr>送るなら、<wbr>それに<wbr>伴う<wbr>責任は<wbr>負うべきです<br />
+いたずら<wbr>注文や<wbr>大量送信を<wbr>すれば、<wbr>サーバーの<wbr>対策が<wbr>甘かろうが、<wbr>やった<wbr>人が<wbr>悪いに<wbr>決まってます</p>
+<p>では、<wbr>今回の<wbr>人は<wbr>何を<wbr>したのか<br />
+注文して<wbr>料金を<wbr>支払っただけです<br />
+責任なら、<wbr>会計を<wbr>済ませた<wbr>時点で<wbr>果たしています</p>
+<h2>実害は<wbr>出たのか</h2>
+<p>私が<wbr>調べた<wbr>範囲では、<wbr>店が<wbr>混乱した、<wbr>注文が<wbr>壊れた、<wbr>サーバーが<wbr>止まったと<wbr>いう<wbr>報告は<wbr>見つかりませんでした<br />
+サイゼリヤが<wbr>抗議したと<wbr>いう<wbr>話も<wbr>見つかっていません</p>
+<p>もちろん、<wbr>見つからない<wbr>ことは、<wbr>なかった<wbr>ことの<wbr>証明には<wbr>なりません<br />
+公表されていないだけかもしれない<br />
+でも、<wbr>それを<wbr>言うなら<wbr>「あったかもしれない」だけを<wbr>根拠に<wbr>人を<wbr>責めるのは、<wbr>もっと<wbr>おかしいはずです</p>
+<p>当時の<wbr>記事を<wbr>読むと、<wbr>語られているのは<wbr>「想定外の<wbr>負荷が<wbr>かかるかもしれない」<wbr>「誰かが<wbr>悪用するかもしれない」と<wbr>いう<wbr>心配ばかりです<br />
+つまり<wbr>この<wbr>件への<wbr>非難は、<wbr>起きた<wbr>害ではなく、<wbr>起きるかもしれない<wbr>害に<wbr>向けられています</p>
+<h2>その<wbr>リスクを<wbr>引き受けたのは<wbr>誰か</h2>
+<p>では、<wbr>起きるかもしれない<wbr>害に<wbr>ついて<wbr>考えます<br />
+ここで<wbr>不思議なのは、<wbr>サイゼリヤの<wbr>側の<wbr>話が、<wbr>件の<wbr>Qiita記事に<wbr>まったく<wbr>出て<wbr>こない<wbr>ことです</p>
+<p>サイゼリヤは、<wbr>注文に<wbr>客の<wbr>スマホを<wbr>使うと<wbr>決めました<br />
+客の<wbr>スマホは、<wbr>店には<wbr>管理できません<br />
+機種も、<wbr>ブラウザも、<wbr>入っている<wbr>拡張機能も<wbr>ばらばらです<br />
+通信が<wbr>切れて、<wbr>同じ<wbr>注文が<wbr>二度届くこともあるでしょう<br />
+ユーザーの<wbr>端末から<wbr>届く<wbr>リクエストの<wbr>内容は<wbr>信用しない、と<wbr>いうのが<wbr>Webサービスを<wbr>作る<wbr>ときの<wbr>基本です<br />
+自作アプリも、<wbr>サーバーから<wbr>見れば<wbr>「想定と<wbr>違うかもしれない<wbr>端末」の<wbr>一つでしか<wbr>ありません</p>
+<p>それが<wbr>嫌なら、<wbr>注文用の<wbr>タブレットを<wbr>各テーブルに<wbr>置けばいい<br />
+その<wbr>代わり、<wbr>端末代も、<wbr>充電や<wbr>故障対応の<wbr>手間も<wbr>かかります<br />
+客の<wbr>スマホを<wbr>使えば、<wbr>それが<wbr>ほぼなくなる<br />
+費用を<wbr>抑える<wbr>ための<wbr>合理的な<wbr>選択だと<wbr>思います<br />
+ただ、<wbr>そこには<wbr>不確実さを<wbr>引き受けると<wbr>いう<wbr>判断が<wbr>含まれているはずだ、と<wbr>言いたいのです</p>
+<p>どこまで<wbr>対策するかは<wbr>サイゼリヤが<wbr>決める<wbr>ことで、<wbr>普通の<wbr>注文を<wbr>送っただけで<wbr>壊れたなら、<wbr>それは<wbr>主に<wbr>受ける<wbr>側の<wbr>設計の<wbr>問題です<br />
+そこに<wbr>触れずに<wbr>「送った<wbr>やつが<wbr>悪い」とだけ<wbr>言われると、<wbr>強い<wbr>違和感が<wbr>あります</p>
+<p>それに、<wbr>仮に<wbr>実害が<wbr>出たとしても、<wbr>基本的には<wbr>当事者間の<wbr>問題です<br />
+困ったか<wbr>どうかを<wbr>一番<wbr>よく<wbr>知っているのは<wbr>サイゼリヤで、<wbr>連絡する、<wbr>仕組みを<wbr>変える、<wbr>法的に<wbr>対応すると<wbr>いった<wbr>手段も<wbr>持っています<br />
+当事者が<wbr>何も<wbr>言っていないうちから、<wbr>外野が<wbr>判決を<wbr>出す<wbr>必要は<wbr>ありません</p>
+<h2>「規約が<wbr>ないのが<wbr>問題だ」にも<wbr>乗れない</h2>
+<p>利用規約が<wbr>あるかないかも<wbr>争点に<wbr>なっていました<br />
+規約を<wbr>示して<wbr>同意を<wbr>取っているなら<wbr>不正と<wbr>いえるが、<wbr>サイゼリヤの<wbr>アプリに<wbr>そのような<wbr>手続きは<wbr>ない、と<wbr>いう<a href="https://x.com/cubbit2/status/2136445046568456641">指摘</a>が<wbr>あり、<wbr>不正とは<wbr>いえないと<wbr>いう<wbr>結論には<wbr>賛成です</p>
+<p>ただ、<wbr>そこから<wbr>「規約が<wbr>ないのが<wbr>問題だ」<wbr>「規約を<wbr>作ればいい」と<wbr>進む<wbr>話には<wbr>乗れません<br />
+規約を<wbr>作ったとして、<wbr>それは<wbr>機能するのでしょうか</p>
+<p>ブラウザから<wbr>普通に<wbr>送られる<wbr>リクエストを<wbr>拒否したら、<wbr>注文が<wbr>受けられません<br />
+だから<wbr>入口は<wbr>開けて<wbr>おくしかない<br />
+そして<wbr>自作アプリが<wbr>公式の<wbr>画面と<wbr>同じ<wbr>内容を<wbr>送ってきたら、<wbr>サーバーからは<wbr>ほぼ<wbr>見分けが<wbr>つきません<br />
+会員登録も<wbr>ないので、<wbr>誰が<wbr>送ったのかも<wbr>分かりにくい<br />
+普通に<wbr>注文して<wbr>払っているなら、<wbr>損害も<wbr>ない</p>
+<p>規約は<wbr>鍵ではなく、<wbr>貼り紙です<br />
+「やめてほしい」と<wbr>いう<wbr>意思表示には<wbr>なりますが、<wbr>リクエストを<wbr>止める<wbr>力は<wbr>ありません<br />
+おかしな<wbr>注文を<wbr>防ぎたいなら、<wbr>サーバー側で<wbr>中身を<wbr>確かめて<wbr>断るしかなく、<wbr>それが<wbr>できていれば、<wbr>どの<wbr>アプリから<wbr>届いたかを<wbr>気に<wbr>する<wbr>必要も<wbr>ほとんど<wbr>なくなります</p>
+<p>規約が<wbr>ないのは<wbr>怠慢ではなく、<wbr>単に<wbr>困っていないから<wbr>書いていないだけかもしれません</p>
+<h2>「技術者倫理」と<wbr>いう<wbr>言葉の<wbr>使い方</h2>
+<p>ここからが、<wbr>一番<wbr>ネチネチ言いたい<wbr>ところです</p>
+<p>技術者倫理は、<wbr>もともと<wbr>専門家が<wbr>仕事で<wbr>守るべき<wbr>行動の<wbr>基準を<wbr>指す<wbr>言葉です<br />
+中心に<wbr>あるのは、<wbr>公衆の<wbr>安全を<wbr>優先すると<wbr>いう<wbr>考え方です<br />
+よく<wbr>教材に<wbr>なるのは、<wbr>スペースシャトル<wbr>「チャレンジャー号」の<wbr>事故です<br />
+技術者が<wbr>打ち上げの<wbr>危険を<wbr>訴えたのに、<wbr>組織の<wbr>判断で<wbr>打ち上げられ、<wbr>7人が<wbr>亡くなりました<br />
+そういう<wbr>重さを<wbr>背負った<wbr>言葉です</p>
+<p>Qiitaの<wbr>記事では、<wbr>これが<wbr>「技術を<wbr>もって<wbr>誰かを<wbr>悲しませたり、<wbr>なんらかの<wbr>権利を<wbr>侵害したりしないための<wbr>モラル」と<wbr>いう、<wbr>ふんわりした<wbr>意味で<wbr>使われています<br />
+正確な<wbr>使い方ではないと、<wbr>筆者自身が<wbr>断っています<br />
+正直な<wbr>書き方だと<wbr>思います</p>
+<p>でも、<wbr>断れば<wbr>済む話でもないと<wbr>思うのです<br />
+意味は<wbr>ふんわりさせたのに、<wbr>言葉の<wbr>重さは<wbr>元の<wbr>まま<wbr>残っているからです</p>
+<p>「私は<wbr>ああいうのは<wbr>好きじゃない」と<wbr>言われたら、<wbr>「そうですか」で<wbr>終わります<br />
+「技術者倫理が<wbr>ない」と<wbr>言われたら、<wbr>人格の<wbr>問題に<wbr>なります<br />
+しかも<wbr>「誰かを<wbr>悲しませない」が<wbr>基準だと、<wbr>何を<wbr>すれば<wbr>守ったことになるのかが<wbr>分かりません<br />
+誰かが<wbr>不快だと<wbr>言えば、<wbr>それだけで<wbr>違反に<wbr>できてしまう</p>
+<p>その<wbr>結果<wbr>起きるのは、<wbr>過剰な<wbr>配慮と<wbr>萎縮です<br />
+真面目な<wbr>人ほど<wbr>手を<wbr>止め、<wbr>気にしない<wbr>人は<wbr>そのまま<wbr>続けます<br />
+記事は<wbr>今後の<wbr>リスクと<wbr>して<wbr>「全体が<wbr>萎縮する」<wbr>ことを<wbr>挙げていましたが、<wbr>この<wbr>言葉の<wbr>使い方こそが、<wbr>それを<wbr>後押ししかねません</p>
+<p>本来の<wbr>技術者倫理は、<wbr>危険を<wbr>具体的に<wbr>見積もって<wbr>判断する<wbr>ための<wbr>ものでしょう<br />
+サイゼリヤの<wbr>件に<wbr>当てはめても、<wbr>出てくるのは<wbr>せいぜい<wbr>「店に<wbr>負荷や<wbr>誤注文が<wbr>起きないか、<wbr>確かめてから<wbr>試そう」と<wbr>いう<wbr>話です<br />
+「遊びの<wbr>範疇を<wbr>超えている」と<wbr>いう<wbr>結論には<wbr>なりません<br />
+言葉の<wbr>解釈が<wbr>歪んだせいで、<wbr>結論まで<wbr>歪んで<wbr>見えます</p>
+<h2>バイブコーディングも<wbr>関係ない</h2>
+<p>記事には、<wbr>ほかにも<wbr>例が<wbr>並んでいます<br />
+個人情報の<wbr>流出、<wbr>届出漏れ、<wbr>丸パクリ、<wbr>二次創作ゲーム。<wbr>一つずつ<wbr>見ると、<wbr>どれも<wbr>普通の<wbr>名前で<wbr>呼べます</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>記事の<wbr>例</th>
+<th>普通に<wbr>言うと<wbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>個人情報の<wbr>流出</td>
+<td>セキュリティ</td>
+</tr>
+<tr>
+<td>届出漏れ</td>
+<td>法律の<wbr>確認</td>
+</tr>
+<tr>
+<td>丸パクリ</td>
+<td>著作権と、<wbr>作者への<wbr>礼儀</td>
+</tr>
+<tr>
+<td>二次創作ゲーム</td>
+<td>著作権と、<wbr>公式の<wbr>ルール</td>
+</tr>
+<tr>
+<td>サイゼリヤの<wbr>件</td>
+<td>注文と、<wbr>支払い<wbr></td>
+</tr>
+</tbody>
+</table></div>
+<p>個人情報の<wbr>流出は、<wbr>まぎれも<wbr>なく<wbr>問題です<br />
+被害を<wbr>受ける<wbr>人が<wbr>います<br />
+でも<wbr>それは、<wbr>個人開発だろうが、<wbr>バイブコーディングだろうが、<wbr>企業の<wbr>仕事だろうが、<wbr>セキュリティは<wbr>ちゃんとしないといけないと<wbr>いう<wbr>話です<br />
+漏らされた<wbr>側に<wbr>とって、<wbr>コードを<wbr>書いたのが<wbr>人間か<wbr>AIかは<wbr>どうでも<wbr>いい<br />
+経験の<wbr>浅い<wbr>人でも<wbr>事故を<wbr>起こさず<wbr>運営できるように、<wbr>個人情報保護法や<wbr>各種の<wbr>ガイドラインが<wbr>あります</p>
+<p>作る<wbr>人が<wbr>増えれば、<wbr>失敗の<wbr>件数は<wbr>増えるでしょう<br />
+でも<wbr>必要なのは<wbr>「公開する<wbr>前に、<wbr>ログインしていない<wbr>状態で<wbr>データが<wbr>見えないか試そう」と<wbr>伝える<wbr>ことで、<wbr>「倫理が<wbr>ない」と<wbr>言う<wbr>ことではありません</p>
+<p>ついでに<wbr>言うと、<wbr>記事に<wbr>載っている<wbr>データが<wbr>示しているのは、<wbr>個人開発と<wbr>AIの<wbr>タグが<wbr>付いた<wbr>記事が<wbr>前年の<wbr>約12倍に<wbr>増えた<wbr>ことです<br />
+「技術者倫理の<wbr>ない<wbr>人」が<wbr>増えた<wbr>ことは、<wbr>どこにも<wbr>示されていません<br />
+題名は<wbr>「増えすぎじゃないですか？？」なのに</p>
+<p>そして、<wbr>性質も<wbr>重さも<wbr>ばらばらな<wbr>ものを<wbr>一つの<wbr>言葉で<wbr>束ねると、<wbr>軽い<wbr>ものが<wbr>重い<wbr>ものに<wbr>引っ張られます<br />
+数百万件の<wbr>認証トークンが<wbr>漏れた<wbr>話と、<wbr>サイゼリヤで<wbr>デザートを<wbr>頼んで<wbr>払った<wbr>話が、<wbr>同じ<wbr>一覧に<wbr>並んでしまう<br />
+私が<wbr>気に入らないのは、<wbr>まさに<wbr>そこです</p>
+<h2>邪魔を<wbr>するな</h2>
+<p>最後に、<wbr>一番<wbr>言いたかった<wbr>こと</p>
+<p>法的に<wbr>禁止されておらず、<wbr>契約でも<wbr>明確に<wbr>認められている<br />
+道徳や<wbr>倫理の<wbr>面でも<wbr>多くの<wbr>人が<wbr>問題ないと<wbr>認め、<wbr>不快に<wbr>感じる<wbr>人は<wbr>極めて<wbr>少数である<br />
+前例も<wbr>たくさん<wbr>あるので<wbr>批判されない<wbr>ことが<wbr>保証されている<br />
+ここまで<wbr>揃わないと<wbr>安心して<wbr>行動できない<wbr>人が<wbr>いる<wbr>ことは<wbr>理解しています<br />
+それは<wbr>悪い<wbr>ことではないし、<wbr>そう<wbr>感じる<wbr>人は<wbr>そうすればいいと<wbr>思います</p>
+<p>でも、<wbr>「自分は<wbr>不安だから<wbr>やらない」と<wbr>「技術者倫理的に<wbr>アウト、<wbr>もしくは<wbr>グレー」は、<wbr>まったく<wbr>別の<wbr>ことです<br />
+倫理的に<wbr>アウトとまで<wbr>言うなら、<wbr>それに<wbr>足る<wbr>根拠が<wbr>必要だと<wbr>思います<br />
+サイゼリヤの<wbr>営業を<wbr>邪魔したわけでもなく、<wbr>半年以上<wbr>たっても<wbr>実害が<wbr>出たと<wbr>いう<wbr>報告は<wbr>見当たらない<br />
+そんな<wbr>事例を<wbr>「営業中の<wbr>店舗だから」と<wbr>いうだけで<wbr>倫理的に<wbr>アウトだの<wbr>グレーだの<wbr>言うのは、<wbr>言葉が<wbr>重すぎます</p>
+<p>実装に<wbr>対して<wbr>「この<wbr>送り方だと<wbr>注文が<wbr>二重に<wbr>入るかもしれない」と<wbr>いう<wbr>具体的な<wbr>忠告なら、<wbr>健全な<wbr>レビューです。<wbr>どんどん<wbr>言えばいい<br />
+でも<wbr>「倫理的に<wbr>どうなの」だけでは、<wbr>何を<wbr>直せばいいのかも<wbr>分かりません<br />
+自分が<wbr>気に入らないだけの<wbr>ものを、<wbr>技術者倫理と<wbr>いう<wbr>カッコいい<wbr>言葉を<wbr>使って、<wbr>さらに<wbr>本来の<wbr>意味を<wbr>歪めた<wbr>上で<wbr>無理やり批判しているように<wbr>見えました</p>
+<p>許可されていない<wbr>ことと、<wbr>禁止されている<wbr>ことは<wbr>違います<br />
+その<wbr>間には、<wbr>まだ<wbr>誰も<wbr>決めていない<wbr>広い<wbr>場所が<wbr>あります<br />
+新しい<wbr>ものは、<wbr>だいたい<wbr>そこから<wbr>出てきます<br />
+多少の<wbr>リスクが<wbr>あっても、<wbr>自分で<wbr>責任が<wbr>取れる<wbr>範囲なら、<wbr>どんどん<wbr>やればいいと<wbr>思います</p>
+<p>自分で<wbr>リスクを<wbr>取って、<wbr>責任も<wbr>引き受けて<wbr>行動してる<wbr>人の<wbr>邪魔を<wbr>するなよ</p>
+<p>って<wbr>思いました</p>
+<p class="back"><a href="/">トップに戻る</a></p></main>
+<footer class="ft wrap">
+<p>© mktoho<br>このサイトは Claude と一緒に作りました</p>
+</footer>
+</body>
+</html>

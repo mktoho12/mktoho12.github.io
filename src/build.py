@@ -207,10 +207,14 @@ def link_card(line: str) -> str:
 
 def build_note(path: Path) -> tuple[str, str]:
     src = path.read_text(encoding="utf-8").splitlines()
-    date = ""
+    date, as_is = "", False
     if src[0].startswith("date: "):  # 1行目に日付があれば、見出しの下に出す（省略できる）
         date = src[0].removeprefix("date: ").strip()
         src = src[1:]
+        # 「lines: as-is」があれば、句点と改行を原稿のまま出す（省略すると、句点を消して一文ごとに改行する）
+        as_is = src[0].strip() == "lines: as-is"
+        if as_is:
+            src = src[1:]
         while not src[0].strip():
             src = src[1:]
     title = src[0].removeprefix("# ").strip()
@@ -230,6 +234,8 @@ def build_note(path: Path) -> tuple[str, str]:
         elif line.startswith(">"):  # 引用は原文のまま見せる（句点を残し、一文ごとの改行もしない）
             quoted = line[1:].strip()
             body.append("> " + md_line(quoted, keep_period=True) if quoted else ">")
+        elif as_is:
+            body.append(md_line(line.rstrip(), keep_period=True))
         else:
             body.extend(md_line(s, keep_period=True) for s in split_sentences(line))
     content = markdown.markdown("\n".join(body), extensions=["fenced_code", "nl2br", "tables"])
